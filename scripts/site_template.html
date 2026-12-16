@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Awesome Geometric Diffusion</title>
+<meta name="claude:search" content="An awesome-list style reading list of diffusion and flow-matching papers where geometry matters, organised into resources, transport (optimal transport, flow matching, Schrödinger bridges), generative models on manifolds, latent-space geometry, and the geometry learned by diffusion models. Visitors browse a nested table of contents in a sticky sidebar, search, filter by year, code or essential reading, and copy BibTeX. Ultramarine header with a drawn sphere showing a chord and a coral geodesic, above a clean white documentation-style list.">
+<meta name="description" content="Curated list of diffusion & flow-matching papers on optimal transport, Riemannian geometry and latent-space geometry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e2a);--side:light-dark(#f6f7ff,#10143a);--ink:light-dark(#14163a,#eef0ff);--mute:light-dark(#555b84,#aab0da);--line:light-dark(#e2e5f4,#232860);--chip:light-dark(#eef0ff,#171b4a);--blue:light-dark(#2330d6,#1b24a8);--coral:#ff6b4a;--link:light-dark(#2330d6,#a3abff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+a{color:var(--link)}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(16px,3vw)}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:32px;align-items:center;padding-block:36px 32px}
+.hero h1{font-size:clamp(34px,5vw,52px)}
+.lede{font-size:18px;max-width:40em;color:#dfe3ff;margin:14px 0 22px}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stats b{display:block;font:600 34px/1 Newsreader,Georgia,serif;color:#fff}
+.stats span{color:#c9d0ff;font-size:14px}
+.hero nav{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-weight:600}
+.hero nav a{color:#fff}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.hgrid{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:280px;margin:0 auto}}
+</style>
+<header class="hero">
+  <div class="wrap hgrid">
+    <div>
+      <h1>Awesome Geometric Diffusion</h1>
+      <p class="lede">Diffusion and flow-matching papers where geometry matters — optimal transport, Schrödinger bridges, models on manifolds, and the shape of latent spaces, from hyperspherical representation latents (RJF) to Unified Latents.</p>
+      <div class="stats">
+        <div><b>__N_PAPERS__</b><span>papers</span></div>
+        <div><b>__N_SECTIONS__</b><span>topics</span></div>
+        <div><b>__N_KEY__</b><span>essentials</span></div>
+        <div><b>__N_CODE__</b><span>with code</span></div>
+      </div>
+      <nav><a href="#resources">Start with the resources</a><a id="repo" href="#" hidden>Contribute on GitHub</a></nav>
+    </div>
+    <svg viewBox="0 0 520 430" role="img" aria-label="A sphere: the straight chord between noise and data cuts through the interior, while the geodesic follows the surface">
+      <defs>
+        <radialGradient id="sg" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#8a94ff"/><stop offset="1" stop-color="#121a8c"/></radialGradient>
+        <clipPath id="sc"><circle cx="260" cy="215" r="165"/></clipPath>
+      </defs>
+      <ellipse cx="270" cy="405" rx="150" ry="15" fill="#000" opacity=".25"/>
+      <circle cx="260" cy="215" r="165" fill="url(#sg)"/>
+      <g clip-path="url(#sc)"><path d="M60 300 A220 220 0 0 0 330 390 L460 430 L60 430Z" fill="#0b1170" opacity=".35"/></g>
+      <ellipse cx="260" cy="215" rx="165" ry="50" fill="none" stroke="#fff" stroke-opacity=".28"/>
+      <ellipse cx="260" cy="215" rx="62" ry="165" fill="none" stroke="#fff" stroke-opacity=".2"/>
+      <path d="M110 140 A165 165 0 0 1 220 55" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+      <line x1="148" y1="168" x2="372" y2="262" stroke="#fff" stroke-width="3" stroke-dasharray="8 8"/>
+      <path d="M148 168 C 210 40, 380 70, 372 262" fill="none" stroke="#ff6b4a" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="148" cy="168" r="10" fill="#fff"/><circle cx="372" cy="262" r="10" fill="#ff6b4a" stroke="#fff" stroke-width="3"/>
+      <g font-family="Inter,sans-serif" font-size="22" font-weight="600" fill="#fff">
+        <text x="40" y="160">noise</text>
+        <text x="392" y="300">data</text>
+        <text x="300" y="34" fill="#ffb3a1">geodesic</text>
+        <text x="170" y="290" font-weight="500">chord</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<style>
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:40px;align-items:start}
+aside{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:20px 0 40px}
+aside summary{display:none;cursor:pointer;font-weight:600;min-height:44px;align-items:center}
+aside h2{font:600 13px Inter,sans-serif;color:var(--mute);margin:0 0 10px}
+.toc{list-style:none;margin:0;padding:0;font-size:14px}
+.toc>li{margin-bottom:12px}
+.toc>li>a{font-weight:600;color:var(--ink);text-decoration:none;display:block;padding:3px 8px}
+.toc ul{list-style:none;margin:2px 0 0;padding:0 0 0 10px;border-left:2px solid var(--line)}
+.toc ul a{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;color:var(--mute);text-decoration:none;border-radius:6px}
+.toc ul a:hover{color:var(--ink);background:var(--chip)}
+.toc ul a.on{color:var(--ink);background:var(--chip);font-weight:600}
+.toc a.off{opacity:.4}
+.toc small{font-variant-numeric:tabular-nums}
+@media(max-width:900px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  aside{position:static;max-height:none;overflow:visible;padding:12px 0;border-bottom:1px solid var(--line)}
+  aside summary{display:flex}
+  aside h2{display:none}
+}
+</style>
+<div class="wrap layout">
+  <aside>
+    <details id="tocd">
+      <summary>Contents</summary>
+      <h2>Contents</h2>
+      <ul class="toc" id="toc"></ul>
+    </details>
+  </aside>
+
+<style>
+main{padding-block:20px 60px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px;background:var(--side);border-radius:12px;margin-bottom:8px}
+.ctl input[type=search]{flex:1 1 240px;height:46px;padding:0 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.ctl select{height:46px;padding:0 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.ctl label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-size:15px}
+.ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--coral)}
+#count{color:var(--mute);font-size:14px;margin-left:auto}
+.grp{padding-top:36px}
+.grp>h2{font-size:clamp(30px,4vw,42px);padding-bottom:10px;border-bottom:3px solid var(--ink)}
+.gdesc{color:var(--mute);margin:10px 0 0;max-width:60em}
+.sec{padding-top:26px}
+.sec h3{font-size:clamp(22px,2.6vw,27px);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sec h3 small{font:600 15px Inter,sans-serif;color:var(--coral)}
+.sdesc{color:var(--mute);margin:6px 0 4px;font-size:15px;max-width:60em}
+.e{padding:14px 0;border-bottom:1px solid var(--line)}
+.e h4{margin:0;font-size:16.5px;font-weight:600;line-height:1.4}
+.e h4 a{color:var(--ink);text-decoration:none}
+.e h4 a:hover{color:var(--link);text-decoration:underline}
+.star{display:inline-block;margin-left:6px;padding:0 7px;border-radius:5px;background:var(--coral);color:#1a0b06;font-size:12.5px;font-weight:600;vertical-align:2px}
+.au{margin:2px 0 0;font-style:italic;color:var(--mute);font-size:15px}
+.ln{margin:3px 0 0;font-size:14.5px;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}
+.ln .v{font-weight:500}
+.ln .d{color:var(--mute)}
+.ln a,.ln button{padding:4px 0;min-height:32px;background:none;border:0;color:var(--link);cursor:pointer;font-size:14.5px;text-decoration:none}
+.ln a:hover,.ln button:hover{text-decoration:underline}
+.nt{margin:4px 0 0;font-size:14.5px}
+.bib{margin-top:8px}
+.bib pre{margin:0;padding:12px;background:var(--side);border-radius:8px;font-size:13px;line-height:1.45;overflow-x:auto}
+.bib button{margin-top:6px;min-height:36px;padding:0 12px;border:0;border-radius:8px;background:var(--coral);color:#1a0b06;font-weight:600;cursor:pointer}
+.empty{padding:40px 0;color:var(--mute);font-size:18px}
+</style>
+  <main id="main">
+    <div class="ctl">
+      <input type="search" id="q" placeholder="Search titles, authors, ideas (sphere, Schrödinger, SO(3)…)" aria-label="Search">
+      <select id="year" aria-label="Year">
+        <option value="">All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option value="old">2022 and earlier</option>
+      </select>
+      <label><input type="checkbox" id="key"> Essentials only</label>
+      <label><input type="checkbox" id="code"> With code</label>
+      <span id="count"></span>
+    </div>
+    <div id="out"></div>
+  </main>
+</div>
+
+<style>
+footer{background:var(--blue);color:#dfe3ff;padding-block:32px}
+footer a{color:#fff}
+footer p{margin:0 0 6px}
+</style>
+<footer>
+  <div class="wrap">
+    <p>Generated from <code>papers.yaml</code>. To add a paper, edit that file and open a pull request.</p>
+    <p>Inspired by the format of <a href="https://diff-usion.github.io/Awesome-Diffusion-Models/">Awesome-Diffusion-Models</a>. List released under CC0.</p>
+  </div>
+</footer>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const flat = [];
+D.groups.forEach(g => g.sections.forEach(s => s.papers.forEach(p => flat.push(p))));
+const total = flat.length;
+
+if (D.repo) { const r = $('repo'); r.href = D.repo; r.hidden = false; }
+
+const match = (p, f) => {
+  if (f.c && !p.code) return false;
+  if (f.k && !p.key) return false;
+  if (f.y === 'old' ? p.year > 2022 : f.y && String(p.year) !== f.y) return false;
+  if (!f.q) return true;
+  const hay = [p.title, p.authors, p.venue, p.note, p.arxiv].join(' ').toLowerCase();
+  return f.q.split(/\s+/).every(w => hay.includes(w));
+};
+
+const entry = p => {
+  const i = flat.indexOf(p);
+  const links = [`<a href="${esc(p.link)}">[${esc(p.label)}]</a>`];
+  if (p.code && p.code !== p.link) links.push(`<a href="${esc(p.code)}">[Github]</a>`);
+  if (p.project) links.push(`<a href="${esc(p.project)}">[Project]</a>`);
+  if (p.bib) links.push(`<button type="button" data-bib="${i}" aria-expanded="false">[BibTeX]</button>`);
+  return `<article class="e">
+    <h4><a href="${esc(p.link)}">${esc(p.title)}</a>${p.key ? '<span class="star">Essential</span>' : ''}</h4>
+    ${p.authors ? `<p class="au">${esc(p.authors)}</p>` : ''}
+    <p class="ln"><span class="v">${esc(p.venue)}</span>${p.arxiv ? `<span class="d">${esc(p.date)}</span>` : ''}${links.join('')}</p>
+    ${p.note ? `<p class="nt">${esc(p.note)}</p>` : ''}
+    ${p.bib ? `<div class="bib" id="bib${i}" hidden><pre>${esc(p.bib)}</pre><button type="button" data-copy="${i}">Copy</button></div>` : ''}
+  </article>`;
+};
+
+let io;
+function render() {
+  const f = {q: $('q').value.trim().toLowerCase(), y: $('year').value, c: $('code').checked, k: $('key').checked};
+  let shown = 0, html = '', toc = '';
+  D.groups.forEach(g => {
+    let gh = '', gt = '', gn = 0;
+    g.sections.forEach(s => {
+      const ps = s.papers.filter(p => match(p, f));
+      gt += `<li><a href="#${esc(s.id)}" data-s="${esc(s.id)}"${ps.length ? '' : ' class="off"'}><span>${esc(s.short)}</span><small>${ps.length}</small></a></li>`;
+      if (!ps.length) return;
+      gn += ps.length;
+      gh += `<section class="sec" id="${esc(s.id)}"><h3>${esc(s.title)} <small>${ps.length}</small></h3>
+        ${s.description ? `<p class="sdesc">${esc(s.description)}</p>` : ''}${ps.map(entry).join('')}</section>`;
+    });
+    toc += `<li><a href="#${esc(g.id)}">${esc(g.title)}</a><ul>${gt}</ul></li>`;
+    shown += gn;
+    if (gn) html += `<section class="grp" id="${esc(g.id)}"><h2>${esc(g.title)}</h2>${g.description ? `<p class="gdesc">${esc(g.description)}</p>` : ''}${gh}</section>`;
+  });
+  $('out').innerHTML = html || '<p class="empty">Nothing matches these filters.</p>';
+  $('toc').innerHTML = toc;
+  $('count').textContent = shown === total ? `${total} entries` : `${shown} of ${total} entries`;
+  watch();
+}
+
+function watch() {
+  if (io) io.disconnect();
+  if (!('IntersectionObserver' in window)) return;
+  io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      document.querySelectorAll('.toc a.on').forEach(a => a.classList.remove('on'));
+      const a = document.querySelector(`.toc a[data-s="${e.target.id}"]`);
+      if (a) a.classList.add('on');
+    });
+  }, {rootMargin: '-10% 0px -80% 0px'});
+  document.querySelectorAll('section.sec').forEach(s => io.observe(s));
+}
+
+const wide = matchMedia('(min-width: 901px)');
+const setToc = () => { $('tocd').open = wide.matches; };
+wide.addEventListener('change', setToc);
+setToc();
+$('toc').addEventListener('click', e => { if (e.target.closest('a') && !wide.matches) $('tocd').open = false; });
+
+$('out').addEventListener('click', e => {
+  const t = e.target.closest('button[data-bib]');
+  if (t) { const box = $('bib' + t.dataset.bib); box.hidden = !box.hidden; t.setAttribute('aria-expanded', String(!box.hidden)); return; }
+  const cp = e.target.closest('button[data-copy]');
+  if (cp) {
+    const text = flat[+cp.dataset.copy].bib;
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(cp.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); cp.textContent = 'Selected — press Ctrl/⌘+C'; };
+    try { navigator.clipboard.writeText(text).then(() => { cp.textContent = 'Copied'; setTimeout(() => cp.textContent = 'Copy', 1500); }, fallback); } catch (_) { fallback(); }
+  }
+});
+['q', 'year', 'code', 'key'].forEach(id => $(id).addEventListener('input', render));
+render();
+if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
