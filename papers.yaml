@@ -1,0 +1,561 @@
+# Source of truth for the list. Edit this file, then run:
+#   python scripts/build.py
+# which regenerates README.md and papers.bib.
+#
+# Fields per paper:
+#   title (req), authors, venue, year (req), arxiv, url, code, note
+# Sections are rendered in the order below; papers are sorted by year (newest first).
+
+sections:
+
+  - id: surveys
+    title: "Surveys, Tutorials & Books"
+    description: "Start here."
+    papers:
+      - title: "Geometry and Stochastic Analysis of Flow and Diffusion Models: A Survey"
+        year: 2026
+        arxiv: "2611.12107"
+        note: "Covers Riemannian/stochastic-analysis views, memorisation and the geometry of learned scores."
+      - title: "An Introduction to Flow Matching and Diffusion Models"
+        authors: "Holderrieth & Erives"
+        year: 2025
+        arxiv: "2506.02070"
+        note: "MIT lecture notes."
+      - title: "Flow Matching Guide and Code"
+        authors: "Lipman et al."
+        year: 2024
+        arxiv: "2412.06264"
+        code: "https://github.com/facebookresearch/flow_matching"
+        note: "Reference text, incl. Riemannian and discrete FM."
+      - title: "Deep Generative Models through the Lens of the Manifold Hypothesis: A Survey and New Connections"
+        authors: "Loaiza-Ganem et al."
+        venue: "TMLR"
+        year: 2024
+        arxiv: "2404.02954"
+      - title: "Computational Optimal Transport"
+        authors: "Peyré & Cuturi"
+        year: 2019
+        arxiv: "1803.00567"
+        note: "The OT background you need."
+
+  - id: rep-latents
+    title: "Representation-Encoder & Hyperspherical Latents"
+    description: "Diffusing in the feature space of DINO/SigLIP/MAE-like encoders, and why its geometry (hypersphere) matters."
+    papers:
+      - title: "Learning on the Manifold: Unlocking Standard Diffusion Transformers with Representation Encoders (RJF)"
+        authors: "Kumar & Patel"
+        year: 2026
+        arxiv: "2602.10099"
+        code: "https://github.com/amandpkr/RJF"
+        note: "Riemannian FM (SLERP paths) + Jacobi regularization; failure of DiT on RAE latents is geometric, not capacity."
+      - title: "Hyperspherical Autoencoder for High-Fidelity Image Reconstruction and Generation (DINO-SAE)"
+        authors: "Chang, Cha, Ye et al."
+        year: 2026
+        arxiv: "2601.22904"
+        note: "Spherical latent from DINO + Riemannian FM DiT."
+      - title: "Image Generation with a Sphere Encoder"
+        year: 2026
+        arxiv: "2602.15030"
+        note: "Maps images uniformly onto a sphere; few-step generation."
+      - title: "Diffusion Transformers with Representation Autoencoders (RAE)"
+        authors: "Zheng, Ma, Tong, Xie"
+        year: 2025
+        arxiv: "2510.11690"
+        note: "Frozen representation encoder + trained decoder as the latent space."
+      - title: "Latent Diffusion Model without Variational Autoencoder (SVG)"
+        authors: "Shi et al."
+        year: 2025
+        arxiv: "2510.15301"
+      - title: "Diffuse and Disperse: Image Generation with Representation Regularization"
+        authors: "Wang & He"
+        year: 2025
+        arxiv: "2506.09027"
+        note: "Dispersive loss (contrastive-like regularization without positives)."
+      - title: "REPA-E: Unlocking VAE for End-to-End Tuning with Latent Diffusion Transformers"
+        authors: "Leng et al."
+        year: 2025
+        arxiv: "2504.10483"
+      - title: "Reconstruction vs. Generation: Taming Optimization Dilemma with Vision Foundation Model Aligned VAE (VA-VAE / LightningDiT)"
+        authors: "Yao, Yang, Wang"
+        venue: "CVPR"
+        year: 2025
+        arxiv: "2501.01423"
+        code: "https://github.com/hustvl/LightningDiT"
+      - title: "Representation Alignment for Generation: Training Diffusion Transformers Is Easier Than You Think (REPA)"
+        authors: "Yu et al."
+        venue: "ICLR"
+        year: 2025
+        arxiv: "2410.06940"
+        code: "https://github.com/sihyun-yu/REPA"
+
+  - id: latent-design
+    title: "Learning the Latent Space: Unified Latents, Diffusability & Spectral Geometry"
+    description: "What makes a latent space easy to diffuse in — and training it jointly with the generator."
+    papers:
+      - title: "Single-Transformer Latent Diffusion (UNIFIED)"
+        year: 2026
+        arxiv: "2611.29064"
+        note: "One DiT that encodes, generates and decodes with shared weights."
+      - title: "MUNI: Multimodal Unified Latent Diffusion for Coherent Any-to-Any Generation"
+        authors: "Yeo, Min, Sung"
+        venue: "NeurIPS"
+        year: 2026
+        url: "https://neurips.cc/virtual/2026/poster/154839"
+      - title: "Diffusing in the Right Space: A Systematic Study of Latent Diffusability"
+        authors: "Zhong et al."
+        year: 2026
+        arxiv: "2606.03578"
+        note: "Compares semantic, equivariance, uniformity, spectral and manifold-continuity explanations."
+      - title: "Understanding Latent Diffusability via Fisher Geometry"
+        year: 2026
+        arxiv: "2604.02751"
+        note: "Diffusability measured by the rate of change of MMSE along the trajectory."
+      - title: "End-to-End Training for Unified Tokenization and Latent Denoising (UNITE)"
+        authors: "Duggal et al."
+        year: 2026
+        arxiv: "2603.22283"
+      - title: "Spectrum Matching: a Unified Perspective for Superior Diffusability in Latent Diffusion"
+        authors: "Ning et al."
+        year: 2026
+        arxiv: "2603.14645"
+      - title: "Unified Latents (UL): How to Train Your Latents"
+        authors: "Heek, Hoogeboom, Mensink, Salimans"
+        year: 2026
+        arxiv: "2602.17270"
+        note: "Encoder noise tied to the diffusion prior's minimum noise level → tight bound on latent bitrate."
+      - title: "Back to Basics: Let Denoising Generative Models Denoise (JiT)"
+        authors: "Li & He"
+        year: 2025
+        arxiv: "2511.13720"
+        note: "Manifold argument for x-prediction in high-dimensional pixel space."
+      - title: "Improving the Diffusability of Autoencoders"
+        authors: "Skorokhodov et al."
+        venue: "ICML"
+        year: 2025
+        arxiv: "2502.14831"
+        code: "https://github.com/snap-research/diffusability"
+        note: "Spectral analysis of latents; scale-equivariance regularization."
+      - title: "EQ-VAE: Equivariance Regularized Latent Space for Improved Generative Image Modeling"
+        authors: "Kouzelis et al."
+        venue: "ICML"
+        year: 2025
+        arxiv: "2502.09509"
+
+  - id: ot-fm
+    title: "Optimal Transport, Flow Matching & Straight Paths"
+    description: "Couplings, straightness, and the OT view of diffusion/flow models."
+    papers:
+      - title: "Designing Optimal Transport Flows"
+        authors: "Malnick, Rusanovsky, Fried, Avidan"
+        year: 2026
+        arxiv: "2606.04092"
+      - title: "ODE-free Neural Flow Matching for One-Step Generative Modeling (OT-NFM)"
+        authors: "Shou"
+        year: 2026
+        arxiv: "2604.06413"
+      - title: "COT-FM: Cluster-wise Optimal Transport Flow Matching"
+        authors: "Chiang et al."
+        venue: "CVPR"
+        year: 2026
+        arxiv: "2603.13395"
+      - title: "Flow Matching from Viewpoint of Proximal Operators"
+        authors: "Fukumizu et al."
+        year: 2026
+        arxiv: "2602.12683"
+        note: "OT-CFM as an exact proximal formulation via an extended Brenier potential."
+      - title: "Flow Matching with Semidiscrete Couplings"
+        authors: "Mousavi-Hosseini, Zhang, Klein, Cuturi"
+        year: 2025
+        arxiv: "2509.25519"
+      - title: "OAT-FM: Optimal Acceleration Transport for Improved Flow Matching"
+        year: 2025
+        arxiv: "2509.24936"
+      - title: "Transport-Based Mean Flows for Generative Modeling (OT-MF)"
+        year: 2025
+        arxiv: "2509.22592"
+      - title: "Improving the Training of Rectified Flows"
+        authors: "Lee, Lin, Fanti"
+        venue: "NeurIPS"
+        year: 2024
+        arxiv: "2405.20320"
+      - title: "Optimal Flow Matching: Learning Straight Trajectories in Just One Step"
+        authors: "Kornilov et al."
+        venue: "NeurIPS"
+        year: 2024
+        arxiv: "2403.13117"
+      - title: "Equivariant Flow Matching"
+        authors: "Klein, Krämer, Noé"
+        venue: "NeurIPS"
+        year: 2023
+        arxiv: "2306.15030"
+        note: "OT couplings modulo symmetry groups."
+      - title: "Error Bounds for Flow Matching Methods"
+        authors: "Benton, Deligiannidis, Doucet"
+        year: 2023
+        arxiv: "2305.16860"
+      - title: "Multisample Flow Matching: Straightening Flows with Minibatch Couplings"
+        authors: "Pooladian et al."
+        venue: "ICML"
+        year: 2023
+        arxiv: "2304.14772"
+      - title: "Stochastic Interpolants: A Unifying Framework for Flows and Diffusions"
+        authors: "Albergo, Boffi, Vanden-Eijnden"
+        year: 2023
+        arxiv: "2303.08797"
+      - title: "Improving and Generalizing Flow-Based Generative Models with Minibatch Optimal Transport (OT-CFM)"
+        authors: "Tong et al."
+        venue: "TMLR"
+        year: 2024
+        arxiv: "2302.00482"
+        code: "https://github.com/atong01/conditional-flow-matching"
+      - title: "Minimizing Trajectory Curvature of ODE-based Generative Models"
+        authors: "Lee, Kim, Ye"
+        venue: "ICML"
+        year: 2023
+        arxiv: "2301.12003"
+      - title: "Score-based Generative Modeling Secretly Minimizes the Wasserstein Distance"
+        authors: "Kwon, Fan, Lee"
+        venue: "NeurIPS"
+        year: 2022
+        arxiv: "2212.06359"
+      - title: "Flow Matching for Generative Modeling"
+        authors: "Lipman, Chen, Ben-Hamu, Nickel, Le"
+        venue: "ICLR"
+        year: 2023
+        arxiv: "2210.02747"
+      - title: "Building Normalizing Flows with Stochastic Interpolants"
+        authors: "Albergo & Vanden-Eijnden"
+        venue: "ICLR"
+        year: 2023
+        arxiv: "2209.15571"
+      - title: "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow"
+        authors: "Liu, Gong, Liu"
+        venue: "ICLR"
+        year: 2023
+        arxiv: "2209.03003"
+        code: "https://github.com/gnobitab/RectifiedFlow"
+      - title: "Understanding DDPM Latent Codes Through Optimal Transport"
+        authors: "Khrulkov, Ryzhakov, Chertkov, Oseledets"
+        venue: "ICLR"
+        year: 2023
+        arxiv: "2202.07477"
+
+  - id: schrodinger
+    title: "Schrödinger Bridges & Entropic OT"
+    description: "Diffusion between two arbitrary distributions; the stochastic counterpart of OT."
+    papers:
+      - title: "Twisted Schrödinger Bridge Matching"
+        authors: "Noble, Scheid, Janati, Moulines, Durmus"
+        year: 2026
+        arxiv: "2607.16987"
+      - title: "Bridge Matching Sampler: Scalable Sampling via Generalized Fixed-Point Diffusion Matching"
+        authors: "Blessing et al."
+        year: 2026
+        arxiv: "2603.00530"
+      - title: "Efficient Generative Modeling beyond Memoryless Diffusion via Adjoint Schrödinger Bridge Matching (ASBM)"
+        authors: "Shin et al."
+        year: 2026
+        arxiv: "2602.15396"
+      - title: "LightSBB-M: Bridging Schrödinger and Bass for Generative Diffusion Modeling"
+        authors: "Alouadi et al."
+        year: 2026
+        arxiv: "2601.19312"
+      - title: "Light Schrödinger Bridge"
+        authors: "Korotin, Gushchin, Burnaev"
+        venue: "ICLR"
+        year: 2024
+        arxiv: "2310.01174"
+      - title: "Generalized Schrödinger Bridge Matching"
+        authors: "Liu et al."
+        venue: "ICLR"
+        year: 2024
+        arxiv: "2310.02233"
+      - title: "Simulation-free Schrödinger Bridges via Score and Flow Matching"
+        authors: "Tong et al."
+        venue: "AISTATS"
+        year: 2024
+        arxiv: "2307.03672"
+      - title: "Diffusion Schrödinger Bridge Matching (DSBM)"
+        authors: "Shi, De Bortoli, Campbell, Doucet"
+        venue: "NeurIPS"
+        year: 2023
+        arxiv: "2303.16852"
+      - title: "Aligned Diffusion Schrödinger Bridges"
+        authors: "Somnath et al."
+        venue: "UAI"
+        year: 2023
+        arxiv: "2302.11419"
+      - title: "I²SB: Image-to-Image Schrödinger Bridge"
+        authors: "Liu et al."
+        venue: "ICML"
+        year: 2023
+        arxiv: "2302.05872"
+        code: "https://github.com/NVlabs/I2SB"
+      - title: "Likelihood Training of Schrödinger Bridge using Forward-Backward SDEs Theory"
+        authors: "Chen, Liu, Theodorou"
+        venue: "ICLR"
+        year: 2022
+        arxiv: "2110.11291"
+      - title: "Diffusion Schrödinger Bridge with Applications to Score-Based Generative Modeling"
+        authors: "De Bortoli, Thornton, Heng, Doucet"
+        venue: "NeurIPS"
+        year: 2021
+        arxiv: "2106.01357"
+
+  - id: riemannian
+    title: "Riemannian & Constrained-Domain Diffusion / Flows"
+    description: "Generative models whose state space is a manifold (spheres, tori, SO(3), hyperbolic, constrained sets)."
+    papers:
+      - title: "Riemannian MeanFlow for One-Step Generation on Manifolds"
+        authors: "Zhong et al."
+        year: 2026
+        arxiv: "2603.10718"
+      - title: "Total Variation Rates for Riemannian Flow Matching"
+        authors: "Guan et al."
+        year: 2026
+        arxiv: "2602.05174"
+      - title: "Geometry-Grounded Flow Matching on Compact Manifolds"
+        authors: "Baheri"
+        venue: "GRaM Workshop (PMLR 326)"
+        year: 2026
+        url: "https://proceedings.mlr.press/v326/baheri26a.html"
+      - title: "Riemannian Variational Flow Matching for Material and Protein Design (RG-VFM)"
+        authors: "Zaghen et al."
+        venue: "ICLR"
+        year: 2026
+        arxiv: "2502.12981"
+        note: "Shows RFM lacks a curvature (Jacobi-field) penalty — the origin of RJF's regularizer."
+      - title: "Metric Flow Matching for Smooth Interpolations on the Data Manifold"
+        authors: "Kapusniak et al."
+        venue: "NeurIPS"
+        year: 2024
+        arxiv: "2405.14780"
+      - title: "Scaling Riemannian Diffusion Models"
+        authors: "Lou, Xu, Farris, Ermon"
+        venue: "NeurIPS"
+        year: 2023
+        arxiv: "2310.20030"
+      - title: "Mirror Diffusion Models for Constrained and Watermarked Generation"
+        authors: "Liu et al."
+        venue: "NeurIPS"
+        year: 2023
+        arxiv: "2310.01236"
+      - title: "Generative Modeling on Manifolds Through Mixture of Riemannian Diffusion Processes"
+        authors: "Jo & Hwang"
+        venue: "ICML"
+        year: 2024
+        arxiv: "2310.07216"
+      - title: "Manifold Diffusion Fields"
+        authors: "Elhag et al."
+        venue: "ICLR"
+        year: 2024
+        arxiv: "2305.15586"
+      - title: "Diffusion Models for Constrained Domains"
+        authors: "Fishman et al."
+        venue: "TMLR"
+        year: 2023
+        arxiv: "2304.05364"
+      - title: "Reflected Diffusion Models"
+        authors: "Lou & Ermon"
+        venue: "ICML"
+        year: 2023
+        arxiv: "2304.04740"
+      - title: "Flow Matching on General Geometries (Riemannian Flow Matching)"
+        authors: "Chen & Lipman"
+        venue: "ICLR"
+        year: 2024
+        arxiv: "2302.03660"
+        code: "https://github.com/facebookresearch/riemannian-fm"
+      - title: "Riemannian Diffusion Models"
+        authors: "Huang, Aghajohari, Bose, Panangaden, Courville"
+        venue: "NeurIPS"
+        year: 2022
+        arxiv: "2208.07949"
+      - title: "Riemannian Diffusion Schrödinger Bridge"
+        authors: "Thornton et al."
+        year: 2022
+        arxiv: "2207.03024"
+      - title: "Riemannian Score-Based Generative Modelling"
+        authors: "De Bortoli et al."
+        venue: "NeurIPS"
+        year: 2022
+        arxiv: "2202.02763"
+
+  - id: geometry-of-dm
+    title: "Geometry of Diffusion Models (latent/noise space, metrics, geodesics)"
+    description: "What geometry does a trained diffusion model induce? Pullback metrics, Fisher-Rao, h-space."
+    papers:
+      - title: "Be Tangential to Manifold: Discovering Riemannian Metric for Diffusion Models"
+        authors: "Saito & Matsubara"
+        year: 2025
+        arxiv: "2510.05509"
+      - title: "The Spacetime of Diffusion Models: An Information Geometry Perspective"
+        authors: "Karczewski, Heinonen, Pouplin, Hauberg, Garg"
+        venue: "ICLR"
+        year: 2026
+        arxiv: "2505.17517"
+      - title: "What's Inside Your Diffusion Model? A Score-Based Riemannian Metric to Explore the Data Manifold"
+        authors: "Azeglio & Di Bernardo"
+        year: 2025
+        arxiv: "2505.11128"
+      - title: "Diffusion Models as Cartoonists! The Curious Case of High Density Regions"
+        authors: "Karczewski et al."
+        venue: "ICLR"
+        year: 2025
+        arxiv: "2411.01293"
+      - title: "Isometric Representation Learning for Disentangled Latent Space of Diffusion Models"
+        authors: "Hahm et al."
+        venue: "ICML"
+        year: 2024
+        arxiv: "2407.11451"
+      - title: "Understanding the Latent Space of Diffusion Models through the Lens of Riemannian Geometry"
+        authors: "Park et al."
+        venue: "NeurIPS"
+        year: 2023
+        arxiv: "2307.12868"
+      - title: "A Geometric Perspective on Diffusion Models"
+        authors: "Chen et al."
+        year: 2023
+        arxiv: "2305.19947"
+      - title: "Diffusion Models Already Have a Semantic Latent Space (h-space)"
+        authors: "Kwon, Jeong, Uh"
+        venue: "ICLR"
+        year: 2023
+        arxiv: "2210.10960"
+
+  - id: manifold-hypothesis
+    title: "Manifold Hypothesis, Intrinsic Dimension & Memorization"
+    description: "Diffusion models on low-dimensional data manifolds: convergence, LID estimation, generalization vs memorization."
+    papers:
+      - title: "Localizing Memorized Regions in Diffusion Models via Coordinate-Wise Curvature Differences"
+        year: 2026
+        arxiv: "2605.26756"
+      - title: "Manifold Generalization Provably Proceeds Memorization in Diffusion Models"
+        authors: "Shen, Hsieh, He"
+        venue: "ICLR"
+        year: 2026
+        arxiv: "2603.23792"
+      - title: "Diffusion Models and the Manifold Hypothesis: Log-Domain Smoothing is Geometry Adaptive"
+        year: 2025
+        arxiv: "2510.02305"
+      - title: "A Geometric Framework for Understanding Memorization in Generative Models"
+        authors: "Ross et al."
+        venue: "ICLR"
+        year: 2025
+        arxiv: "2411.00113"
+      - title: "Losing Dimensions: Geometric Memorization in Generative Diffusion"
+        authors: "Achilli et al."
+        year: 2024
+        arxiv: "2410.08727"
+      - title: "Manifolds, Random Matrices and Spectral Gaps: The Geometric Phases of Generative Diffusion"
+        authors: "Ventura et al."
+        year: 2024
+        arxiv: "2410.05898"
+      - title: "A Geometric View of Data Complexity: Efficient Local Intrinsic Dimension Estimation with Diffusion Models (FLIPD)"
+        authors: "Kamkari et al."
+        venue: "NeurIPS"
+        year: 2024
+        arxiv: "2406.03537"
+      - title: "Generalization in Diffusion Models Arises from Geometry-Adaptive Harmonic Representations"
+        authors: "Kadkhodaie, Guth, Simoncelli, Mallat"
+        venue: "ICLR"
+        year: 2024
+        arxiv: "2310.02557"
+      - title: "Diffusion Models Encode the Intrinsic Dimension of Data Manifolds"
+        authors: "Stanczuk et al."
+        venue: "ICML"
+        year: 2024
+        arxiv: "2212.12611"
+      - title: "Convergence of Denoising Diffusion Models under the Manifold Hypothesis"
+        authors: "De Bortoli"
+        venue: "TMLR"
+        year: 2022
+        arxiv: "2208.05314"
+      - title: "Score-Based Generative Models Detect Manifolds"
+        authors: "Pidstrigach"
+        venue: "NeurIPS"
+        year: 2022
+        arxiv: "2206.01018"
+
+  - id: manifold-guidance
+    title: "Manifold-Constrained Guidance & Inverse Problems"
+    papers:
+      - title: "Manifold Preserving Guided Diffusion (MPGD)"
+        authors: "He et al."
+        venue: "ICLR"
+        year: 2024
+        arxiv: "2311.16424"
+      - title: "Improving Diffusion Models for Inverse Problems using Manifold Constraints (MCG)"
+        authors: "Chung, Sim, Ryu, Ye"
+        venue: "NeurIPS"
+        year: 2022
+        arxiv: "2206.00941"
+
+  - id: statistical-manifold
+    title: "Discrete Data via Statistical Manifolds & the Simplex"
+    description: "Categorical/language data handled through Fisher-Rao geometry or the probability simplex."
+    papers:
+      - title: "Continuous Diffusion Model for Language Modeling (RDLM)"
+        authors: "Jo & Hwang"
+        venue: "NeurIPS"
+        year: 2025
+        arxiv: "2502.11564"
+        code: "https://github.com/harryjo97/RDLM"
+      - title: "Categorical Flow Matching on Statistical Manifolds"
+        authors: "Cheng et al."
+        venue: "NeurIPS"
+        year: 2024
+        arxiv: "2405.16441"
+      - title: "Fisher Flow Matching for Generative Modeling over Discrete Data"
+        authors: "Davis et al."
+        venue: "NeurIPS"
+        year: 2024
+        arxiv: "2405.14664"
+      - title: "Dirichlet Flow Matching with Applications to DNA Sequence Design"
+        authors: "Stark et al."
+        venue: "ICML"
+        year: 2024
+        arxiv: "2402.05841"
+
+  - id: lie-groups
+    title: "Lie Groups, Symmetry & Scientific Geometry"
+    description: "SE(3)/SO(3)/torus diffusion and flows for proteins, molecules and materials."
+    papers:
+      - title: "FlowMM: Generating Materials with Riemannian Flow Matching"
+        authors: "Miller et al."
+        venue: "ICML"
+        year: 2024
+        arxiv: "2406.04713"
+      - title: "SE(3)-Stochastic Flow Matching for Protein Backbone Generation (FoldFlow)"
+        authors: "Bose et al."
+        venue: "ICLR"
+        year: 2024
+        arxiv: "2310.02391"
+      - title: "Fast Protein Backbone Generation with SE(3) Flow Matching (FrameFlow)"
+        authors: "Yim et al."
+        year: 2023
+        arxiv: "2310.05297"
+      - title: "SE(3) Diffusion Model with Application to Protein Backbone Generation (FrameDiff)"
+        authors: "Yim et al."
+        venue: "ICML"
+        year: 2023
+        arxiv: "2302.02277"
+        code: "https://github.com/jasonkyuyim/se3_diffusion"
+      - title: "DiffDock: Diffusion Steps, Twists, and Turns for Molecular Docking"
+        authors: "Corso et al."
+        venue: "ICLR"
+        year: 2023
+        arxiv: "2210.01776"
+        code: "https://github.com/gcorso/DiffDock"
+        note: "Diffusion on R³ × SO(3) × SO(2)^m."
+      - title: "Torsional Diffusion for Molecular Conformer Generation"
+        authors: "Jing et al."
+        venue: "NeurIPS"
+        year: 2022
+        arxiv: "2206.01729"
+        code: "https://github.com/gcorso/torsional-diffusion"
+      - title: "Equivariant Diffusion for Molecule Generation in 3D (EDM)"
+        authors: "Hoogeboom, Satorras, Vignac, Welling"
+        venue: "ICML"
+        year: 2022
+        arxiv: "2203.17003"
