@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Awesome Geometric Diffusion Models</title>
-<meta name="claude:search" content="An awesome-list reading page of diffusion and flow-matching papers where geometry matters: optimal transport, Schrödinger bridges, generative models on manifolds, latent-space geometry and the geometry learned by diffusion models. Styled like a plain GitHub Pages markdown list with badges, a nested bulleted table of contents and entries with bold titles, italic authors and bracketed Paper, Github and BibTeX links, plus a small search and filters.">
+<meta name="claude:search" content="An awesome-list reading page of diffusion and flow-matching papers where geometry matters: optimal transport, Schrödinger bridges, generative models on manifolds, latent-space geometry and the geometry learned by diffusion models. A left sidebar lists the topics; clicking one shows its papers on the right, and clicking a paper opens it in a new tab. Plain GitHub Pages look with badges, GitHub blue links, bold titles, italic authors and bracketed Paper, Github and BibTeX links, plus search and filters.">
 <meta name="description" content="Curated list of diffusion & flow-matching papers on optimal transport, Schrödinger bridges, Riemannian manifolds and latent-space geometry.">
-<meta name="keywords" content="diffusion models, flow matching, optimal transport, Schrödinger bridge, Riemannian flow matching, Riemannian diffusion, hyperspherical latent space, representation autoencoder, RAE, RJF, unified latents, latent diffusion, diffusability, manifold hypothesis, intrinsic dimension, memorization, Fisher-Rao metric, information geometry, SE(3) diffusion, rectified flow, awesome list">
+<meta name="keywords" content="diffusion models, flow matching, optimal transport, Schrödinger bridge, Riemannian flow matching, Riemannian diffusion, hyperspherical latent space, representation autoencoder, unified latents, latent diffusion, diffusability, manifold hypothesis, intrinsic dimension, memorization, Fisher-Rao metric, information geometry, SE(3) diffusion, rectified flow, awesome list">
 <style>
 :root{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
@@ -14,16 +14,11 @@ html{scroll-padding-top:16px}
 body{margin:0;background:#fff;color:#24292e;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
 a{color:#0366d6;text-decoration:none}
 a:hover{text-decoration:underline}
-.page{max-width:1012px;margin:0 auto;padding:32px max(16px,3vw) 64px}
-h1,h2,h3,h4{font-weight:600;line-height:1.25;margin:24px 0 16px}
-h1{font-size:2em;padding-bottom:.3em;border-bottom:1px solid #eaecef;margin-top:0}
-h2{font-size:1.5em;padding-bottom:.3em;border-bottom:1px solid #eaecef}
-h3{font-size:1.25em}
-h4{font-size:1em}
+.page{max-width:1280px;margin:0 auto;padding:32px max(16px,3vw) 48px}
+h1,h2{font-weight:600;line-height:1.25}
+h1{font-size:2em;margin:0 0 16px;padding-bottom:.3em;border-bottom:1px solid #eaecef}
+h2{font-size:1.5em;margin:0 0 8px}
 p{margin:0 0 16px}
-ul{padding-left:2em;margin:0 0 16px}
-ul ul{margin:0}
-li{margin:.25em 0}
 code{font-size:85%;background:rgba(27,31,35,.05);padding:.2em .4em;border-radius:3px}
 :focus-visible{outline:2px solid #0366d6;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -35,8 +30,9 @@ code{font-size:85%;background:rgba(27,31,35,.05);padding:.2em .4em;border-radius
 <style>
 .badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px}
 .b{display:inline-flex;height:20px;border-radius:3px;overflow:hidden;font:11px/20px Verdana,"DejaVu Sans",sans-serif;color:#fff;text-shadow:0 1px 0 rgba(1,1,1,.3)}
-.b span{padding:0 6px;display:inline-flex;align-items:center;gap:4px}
+.b span{padding:0 6px;display:inline-flex;align-items:center}
 .b span:first-child{background:#555}
+.intro{max-width:60em}
 .stats{color:#586069}
 </style>
 <header>
@@ -47,52 +43,76 @@ code{font-size:85%;background:rgba(27,31,35,.05);padding:.2em .4em;border-radius
     <span class="b"><span>Papers</span><span style="background:#0366d6">__N_PAPERS__</span></span>
     <span class="b"><span>Made With</span><span style="background:#e05d44">Love</span></span>
   </div>
-  <p>This repository contains a collection of resources and papers on <strong><em>Diffusion Models where geometry matters</em></strong>: optimal transport, Schrödinger bridges, generative models on manifolds, latent-space geometry (from hyperspherical representation latents such as RJF to Unified Latents) and the geometry that diffusion models learn.</p>
-  <p class="stats">__N_PAPERS__ papers · __N_SECTIONS__ topics · ⭐ __N_KEY__ essential reads · newest first in each topic<span id="repo-line" hidden> · contribute on <a id="repo" href="#">GitHub</a></span></p>
+  <p class="intro">This repository contains a collection of resources and papers on <strong><em>Diffusion Models where geometry matters</em></strong>: optimal transport, Schrödinger bridges, generative models on manifolds, latent-space geometry and the geometry that diffusion models learn.</p>
+  <p class="stats">__N_PAPERS__ papers · __N_SECTIONS__ topics · ⭐ __N_KEY__ essential reads · pick a topic on the left, click a paper to open it<span id="repo-line" hidden> · contribute on <a id="repo" href="#">GitHub</a></span></p>
 </header>
 
 <style>
-.find{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 16px;border:1px solid #e1e4e8;border-radius:6px;background:#f6f8fa;margin:0 0 8px}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:32px;align-items:start;border-top:1px solid #eaecef;padding-top:20px}
+aside{position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:4px 4px 24px 0}
+aside summary{display:none;cursor:pointer;font-weight:600;min-height:44px;align-items:center;padding:0 12px;border:1px solid #e1e4e8;border-radius:6px;background:#f6f8fa}
+.nav{list-style:none;margin:0;padding:0;font-size:14.5px}
+.nav .top{font-weight:600;font-size:15px;margin:14px 0 4px;padding:0 10px;color:#24292e}
+.nav .top:first-child{margin-top:0}
+.nav .grp{font-weight:600;color:#586069;font-size:13.5px;margin:10px 0 2px;padding:0 10px}
+.nav a{display:flex;justify-content:space-between;gap:8px;padding:5px 10px;border-left:2px solid transparent;color:#24292e;text-decoration:none;border-radius:0 6px 6px 0}
+.nav a:hover{background:#f6f8fa}
+.nav a.on{background:#f1f8ff;border-left-color:#0366d6;color:#0366d6;font-weight:600}
+.nav a.off{color:#959da5}
+.nav small{color:#586069;font-variant-numeric:tabular-nums}
+@media(max-width:860px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:16px}
+  aside{position:static;max-height:none;overflow:visible;padding:0}
+  aside summary{display:flex}
+  aside details[open] .nav{margin-top:8px}
+}
+</style>
+<div class="layout">
+  <aside>
+    <details id="navd">
+      <summary id="navsum">Topics</summary>
+      <ul class="nav" id="nav"></ul>
+    </details>
+  </aside>
+
+<style>
+.find{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 16px;border:1px solid #e1e4e8;border-radius:6px;background:#f6f8fa;margin:0 0 20px}
 .find input[type=search]{flex:1 1 240px;height:40px;padding:0 12px;border:1px solid #e1e4e8;border-radius:6px;background:#fff;font:inherit;font-size:16px;color:inherit}
 .find select{height:40px;padding:0 8px;border:1px solid #e1e4e8;border-radius:6px;background:#fff;font:inherit;font-size:15px;color:inherit}
 .find label{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer;font-size:15px}
 .find input[type=checkbox]{width:18px;height:18px}
-#count{color:#586069;font-size:14px;margin-left:auto}
-.toc small{color:#586069}
-.toc li.off>a{color:#959da5}
-</style>
-<div class="find" role="search">
-  <input type="search" id="q" placeholder="Search titles, authors, ideas (sphere, Schrödinger, SO(3)…)" aria-label="Search">
-  <select id="year" aria-label="Year">
-    <option value="">All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option value="old">2022 and earlier</option>
-  </select>
-  <label><input type="checkbox" id="key"> ⭐ Essentials only</label>
-  <label><input type="checkbox" id="code"> With code</label>
-  <span id="count"></span>
-</div>
-
-<h2 id="contents">Contents</h2>
-<ul class="toc" id="toc"></ul>
-
-<style>
-.e{margin:0 0 16px}
-.e strong{font-weight:600}
-.e em{color:#24292e}
+.crumb{color:#586069;font-size:14px;margin:0 0 4px}
+.desc{color:#586069;font-style:italic}
+.cnt{color:#586069;font-weight:400;font-size:.7em}
+.e{margin:0;padding:12px 0;border-bottom:1px solid #eaecef}
+.e .t{font-weight:600;color:#24292e}
+.e .t:hover{color:#0366d6}
 .e .n{color:#586069;font-size:14.5px}
 .e .d{color:#586069}
 .e button{background:none;border:0;padding:0;font:inherit;color:#0366d6;cursor:pointer}
 .e button:hover{text-decoration:underline}
-.bib{margin:-8px 0 16px}
+.bib{margin:8px 0 0}
 .bib pre{margin:0;padding:12px 16px;background:#f6f8fa;border-radius:6px;font:13px/1.45 SFMono-Regular,Consolas,Menlo,monospace;overflow-x:auto}
-.bib button{margin-top:6px;height:32px;padding:0 12px;border:1px solid rgba(27,31,35,.15);border-radius:6px;background:#fafbfc;font:inherit;font-size:14px;cursor:pointer}
-.empty{color:#586069}
-.top{position:fixed;right:16px;bottom:16px;padding:8px 12px;border:1px solid #e1e4e8;border-radius:6px;background:#fff;font-size:14px;box-shadow:0 1px 3px rgba(27,31,35,.12)}
+.bib button{margin-top:6px;height:32px;padding:0 12px;border:1px solid rgba(27,31,35,.15);border-radius:6px;background:#fafbfc;font:inherit;font-size:14px;cursor:pointer;color:#24292e}
+.sub{font-size:1.1em;font-weight:600;margin:24px 0 0}
+.empty{color:#586069;padding:16px 0}
 footer{margin-top:40px;padding-top:16px;border-top:1px solid #eaecef;color:#586069;font-size:14px}
 </style>
-<main id="out"></main>
-<a class="top" href="#contents">↑ Contents</a>
+  <main id="pane">
+    <div class="find" role="search">
+      <input type="search" id="q" placeholder="Search all papers (sphere, Schrödinger, SO(3)…)" aria-label="Search all papers">
+      <select id="year" aria-label="Year">
+        <option value="">All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option value="old">2022 and earlier</option>
+      </select>
+      <label><input type="checkbox" id="key"> ⭐ Essentials</label>
+      <label><input type="checkbox" id="code"> With code</label>
+    </div>
+    <div id="out"></div>
+  </main>
+</div>
+
 <footer>
-  <p>Generated from <code>papers.yaml</code> — to add a paper, edit that file and open a pull request. Format inspired by <a href="https://diff-usion.github.io/Awesome-Diffusion-Models/">Awesome-Diffusion-Models</a>. List released under CC0.</p>
+  <p>Generated from <code>papers.yaml</code> — to add a paper, edit that file and open a pull request. Format inspired by <a href="https://diff-usion.github.io/Awesome-Diffusion-Models/" target="_blank" rel="noopener">Awesome-Diffusion-Models</a>. List released under CC0.</p>
 </footer>
 </div>
 
@@ -102,69 +122,100 @@ footer{margin-top:40px;padding-top:16px;border-top:1px solid #eaecef;color:#5860
 const D = JSON.parse(document.getElementById('data').textContent);
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const flat = [];
-D.groups.forEach(g => g.sections.forEach(s => s.papers.forEach(p => flat.push(p))));
-const total = flat.length;
+const NEW = 'target="_blank" rel="noopener"';
+const flat = [], secs = {};
+// Resources stand alone; every other group sits under "Papers".
+const tree = [
+  {label: 'Resources', groups: D.groups.filter(g => g.id === 'resources')},
+  {label: 'Papers', groups: D.groups.filter(g => g.id !== 'resources')},
+];
+D.groups.forEach(g => g.sections.forEach(s => {
+  secs[s.id] = {s, g, top: g.id === 'resources' ? 'Resources' : 'Papers'};
+  s.papers.forEach(p => flat.push(p));
+}));
+const first = D.groups[0].sections[0].id;
+let cur = first;
 if (D.repo) { $('repo').href = D.repo; $('repo-line').hidden = false; }
 
+const fold = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const filters = () => ({q: fold($('q').value.trim()), y: $('year').value, c: $('code').checked, k: $('key').checked});
 const match = (p, f) => {
   if (f.c && !p.code) return false;
   if (f.k && !p.key) return false;
   if (f.y === 'old' ? p.year > 2022 : f.y && String(p.year) !== f.y) return false;
   if (!f.q) return true;
-  const hay = [p.title, p.authors, p.venue, p.note, p.arxiv].join(' ').toLowerCase();
+  const hay = fold([p.title, p.authors, p.venue, p.note, p.arxiv].join(' '));
   return f.q.split(/\s+/).every(w => hay.includes(w));
 };
 
 const entry = p => {
   const i = flat.indexOf(p);
-  const links = [`<a href="${esc(p.link)}">[${esc(p.label)}]</a>`];
-  if (p.code && p.code !== p.link) links.push(`<a href="${esc(p.code)}">[Github]</a>`);
-  if (p.project) links.push(`<a href="${esc(p.project)}">[Project]</a>`);
+  const links = [`<a href="${esc(p.link)}" ${NEW}>[${esc(p.label)}]</a>`];
+  if (p.code && p.code !== p.link) links.push(`<a href="${esc(p.code)}" ${NEW}>[Github]</a>`);
+  if (p.project) links.push(`<a href="${esc(p.project)}" ${NEW}>[Project]</a>`);
   if (p.bib) links.push(`<button type="button" data-bib="${i}" aria-expanded="false">[BibTeX]</button>`);
-  const lines = [`<strong>${esc(p.title)}</strong>${p.key ? ' ⭐' : ''}`];
+  const lines = [`<a class="t" href="${esc(p.link)}" ${NEW}>${esc(p.title)}</a>${p.key ? ' ⭐' : ''}`];
   if (p.authors) lines.push(`<em>${esc(p.authors)}</em>`);
   lines.push(`${esc(p.venue)}. ${links.join(' ')}`);
   if (p.note) lines.push(`<span class="n">${esc(p.note)}</span>`);
   if (p.arxiv) lines.push(`<span class="d">${esc(p.date)}</span>`);
-  return `<p class="e">${lines.join('<br>')}</p>` +
-    (p.bib ? `<div class="bib" id="bib${i}" hidden><pre>${esc(p.bib)}</pre><button type="button" data-copy="${i}">Copy</button></div>` : '');
+  return `<div class="e"><p style="margin:0">${lines.join('<br>')}</p>` +
+    (p.bib ? `<div class="bib" id="bib${i}" hidden><pre>${esc(p.bib)}</pre><button type="button" data-copy="${i}">Copy</button></div>` : '') + '</div>';
 };
 
-// Resources group stands alone; every other group sits under "Papers" (three levels, like Awesome-Diffusion-Models).
-const res = D.groups.filter(g => g.id === 'resources');
-const pap = D.groups.filter(g => g.id !== 'resources');
-
-function render() {
-  const f = {q: $('q').value.trim().toLowerCase(), y: $('year').value, c: $('code').checked, k: $('key').checked};
-  let shown = 0;
-  const secBlock = (s, tag) => {
-    const ps = s.papers.filter(p => match(p, f));
-    shown += ps.length;
-    const toc = `<li${ps.length ? '' : ' class="off"'}><a href="#${esc(s.id)}">${esc(s.title)}</a> <small>(${ps.length})</small></li>`;
-    const body = ps.length ? `<${tag} id="${esc(s.id)}">${esc(s.title)}</${tag}>${s.description ? `<p><em>${esc(s.description)}</em></p>` : ''}${ps.map(entry).join('')}` : '';
-    return {toc, body, n: ps.length};
-  };
-  let toc = '', out = '';
-  res.forEach(g => {
-    const secs = g.sections.map(s => secBlock(s, 'h3'));
-    toc += `<li><a href="#${esc(g.id)}">${esc(g.title)}</a><ul>${secs.map(x => x.toc).join('')}</ul></li>`;
-    if (secs.some(x => x.n)) out += `<h2 id="${esc(g.id)}">${esc(g.title)}</h2>${secs.map(x => x.body).join('')}`;
-  });
-  let ptoc = '', pout = '';
-  pap.forEach(g => {
-    const secs = g.sections.map(s => secBlock(s, 'h4'));
-    const n = secs.reduce((a, x) => a + x.n, 0);
-    ptoc += `<li${n ? '' : ' class="off"'}><a href="#${esc(g.id)}">${esc(g.title)}</a><ul>${secs.map(x => x.toc).join('')}</ul></li>`;
-    if (n) pout += `<h3 id="${esc(g.id)}">${esc(g.title)}</h3>${g.description ? `<p>${esc(g.description)}</p>` : ''}${secs.map(x => x.body).join('')}`;
-  });
-  toc += `<li><a href="#papers">Papers</a><ul>${ptoc}</ul></li>`;
-  if (pout) out += `<h2 id="papers">Papers</h2>${pout}`;
-  $('toc').innerHTML = toc;
-  $('out').innerHTML = out || '<p class="empty">Nothing matches these filters.</p>';
-  $('count').textContent = shown === total ? `${total} entries` : `${shown} of ${total} entries`;
+function renderNav(f) {
+  $('nav').innerHTML = tree.map(t => `<li class="top">${esc(t.label)}</li>` + t.groups.map(g =>
+    (t.label === 'Papers' ? `<li class="grp">${esc(g.title)}</li>` : '') +
+    g.sections.map(s => {
+      const n = s.papers.filter(p => match(p, f)).length;
+      const cls = [s.id === cur && !f.q ? 'on' : '', n ? '' : 'off'].join(' ').trim();
+      return `<li><a href="#${esc(s.id)}"${cls ? ` class="${cls}"` : ''}><span>${esc(s.short || s.title)}</span><small>${n}</small></a></li>`;
+    }).join('')).join('')).join('');
 }
 
+function renderPane(f) {
+  if (f.q) {
+    // Search spans every topic, grouped by topic.
+    let n = 0, html = '';
+    Object.values(secs).forEach(({s}) => {
+      const ps = s.papers.filter(p => match(p, f));
+      if (!ps.length) return;
+      n += ps.length;
+      html += `<p class="sub"><a href="#${esc(s.id)}">${esc(s.title)}</a></p>${ps.map(entry).join('')}`;
+    });
+    $('out').innerHTML = `<h2>Search results <span class="cnt">${n}</span></h2>` + (html || '<p class="empty">No paper matches this search.</p>');
+    return;
+  }
+  const {s, g, top} = secs[cur];
+  const ps = s.papers.filter(p => match(p, f));
+  const crumb = top === 'Papers' ? `Papers › ${esc(g.title)}` : 'Resources';
+  $('out').innerHTML = `<p class="crumb">${crumb}</p><h2>${esc(s.title)} <span class="cnt">${ps.length}</span></h2>` +
+    (s.description ? `<p class="desc">${esc(s.description)}</p>` : '') +
+    (ps.map(entry).join('') || '<p class="empty">No paper in this topic matches the filters.</p>');
+}
+
+function render() { const f = filters(); renderNav(f); renderPane(f); $('navsum').textContent = `Topics — ${secs[cur].s.short || secs[cur].s.title}`; }
+
+function select(id, scroll) {
+  if (!secs[id]) id = first;
+  cur = id;
+  if ($('q').value) $('q').value = '';
+  render();
+  if (scroll && !wide.matches) { $('navd').open = false; $('pane').scrollIntoView(); }
+  else if (scroll) { const top = $('pane').getBoundingClientRect().top; if (top < 0) $('pane').scrollIntoView(); }
+}
+
+const wide = matchMedia('(min-width: 861px)');
+const setNav = () => { $('navd').open = wide.matches; };
+wide.addEventListener('change', setNav);
+setNav();
+
+addEventListener('hashchange', () => select(location.hash.slice(1), true));
+// Clicking the topic that is already in the URL fires no hashchange.
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.getAttribute('href') === location.hash && secs[location.hash.slice(1)]) { e.preventDefault(); select(location.hash.slice(1), true); }
+});
 $('out').addEventListener('click', e => {
   const t = e.target.closest('button[data-bib]');
   if (t) { const box = $('bib' + t.dataset.bib); box.hidden = !box.hidden; t.setAttribute('aria-expanded', String(!box.hidden)); return; }
@@ -176,8 +227,8 @@ $('out').addEventListener('click', e => {
   }
 });
 ['q', 'year', 'code', 'key'].forEach(id => $(id).addEventListener('input', render));
+cur = secs[location.hash.slice(1)] ? location.hash.slice(1) : first;
 render();
-if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
